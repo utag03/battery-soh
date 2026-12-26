@@ -11,7 +11,13 @@ cell = st.selectbox("Cell", cycles.cell.unique(), index=3)
 history = cycles[cycles.cell == cell]
 cycle = st.slider("Cycle", 1, int(history.cycle.max()), 100)
 
-res = requests.get(f"http://127.0.0.1:5001/predict/{cell}/{cycle}", timeout=5).json()
+try:
+    reply = requests.get(f"http://127.0.0.1:5001/predict/{cell}/{cycle}", timeout=5)
+    reply.raise_for_status()
+    res = reply.json()
+except requests.RequestException:
+    st.error("Prediction service unavailable. Start it with: python src/api.py")
+    st.stop()
 actual = history[history.cycle == cycle].soh.iloc[0]
 a, b = st.columns(2)
 a.metric("Predicted SOH (%)", res["predicted_soh"])

@@ -8,5 +8,19 @@ cleans it and stores it in SQLite. 636 discharge cycles from 4 cells.
 2. Put the four NASA `.mat` files in `data/`
 3. `python src/ingest.py`
 
-## Status
-Done: ingestion and storage. Next: features, models, API, dashboard.
+## Results
+Mean absolute error in SOH points, leave-one-cell-out, early features only.
+
+| Model | MAE |
+|---|---|
+| Mean guess | 8.59 |
+| Linear regression | 3.82 |
+| Random forest | 2.36 |
+
+## API, dashboard and tests
+- `python src/api.py`
+- `streamlit run src/dashboard.py`
+- `PYTHONPATH=src python -m pytest`
+
+## Limitations
+Only 4 cells from one dataset. Alert thresholds are demo values.
